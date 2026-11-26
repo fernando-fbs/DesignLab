@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from 'vue'
-import { colors, describeSettings, presets, shapeRanges, shadowRanges, type Sample, type Settings } from '../lab/model'
+import { colors, describeSettings, presets, samples, shapeRanges, shadowRanges, type Sample, type Settings } from '../lab/model'
 
 const props = defineProps<{ sample: Sample }>()
 
@@ -9,6 +9,7 @@ defineEmits<{ reset: [] }>()
 
 const summary = computed(() => describeSettings(props.sample, settings.value))
 const preset = computed(() => presets[props.sample])
+const sampleName = computed(() => samples.find(item => item.id === props.sample)?.name)
 const feedback = ref('')
 const showSummary = ref(false)
 const summaryField = ref<HTMLTextAreaElement>()
@@ -78,7 +79,7 @@ function update<K extends keyof Settings>(key: K, value: Settings[K]) {
       </label>
     </fieldset>
     <div class="share-settings">
-      <button v-if="preset" type="button" @click="settings = { ...preset }">Aplicar preset do Dialog</button>
+      <button v-if="preset" type="button" @click="settings = { ...preset }">Aplicar preset do {{ sampleName }}</button>
       <button type="button" @click="copySettings">Copiar ajuste</button>
       <p role="status">{{ feedback }}</p>
       <textarea v-if="showSummary" ref="summaryField" readonly rows="5"

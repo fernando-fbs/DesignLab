@@ -1,3 +1,4 @@
+import textField from '../design/presets/text-field.json'
 import dialog from '../design/presets/dialog.json'
 import defaults from '../design/tokens.json'
 
@@ -18,6 +19,7 @@ export interface Settings {
 export const initialSettings: Settings = { ...defaults, theme: 'light' }
 export const presets: Partial<Record<Sample, Settings>> = {
   dialog: { ...dialog, theme: 'dark' },
+  'text-field': { ...textField, theme: 'light' },
 }
 
 export const samples: { id: Sample; name: string }[] = [
