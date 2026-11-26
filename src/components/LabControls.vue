@@ -1,8 +1,31 @@
 <script setup lang="ts">
-import { colors, ranges, type Settings } from '../lab/model'
+import { computed, nextTick, ref, watch } from 'vue'
+import { colors, describeSettings, shapeRanges, shadowRanges, type Sample, type Settings } from '../lab/model'
+
+const props = defineProps<{ sample: Sample }>()
 
 const settings = defineModel<Settings>({ required: true })
 defineEmits<{ reset: [] }>()
+
+const summary = computed(() => describeSettings(props.sample, settings.value))
+const feedback = ref('')
+const showSummary = ref(false)
+const summaryField = ref<HTMLTextAreaElement>()
+watch(summary, () => { feedback.value = '' })
+
+async function copySettings() {
+  try {
+    await navigator.clipboard.writeText(summary.value)
+    showSummary.value = false
+    feedback.value = 'Ajuste copiado.'
+  } catch {
+    showSummary.value = true
+    feedback.value = 'Use o comando de copiar no texto selecionado.'
+    await nextTick()
+    summaryField.value?.focus()
+    summaryField.value?.select()
+  }
+}
 
 function update<K extends keyof Settings>(key: K, value: Settings[K]) {
   settings.value = { ...settings.value, [key]: value }
@@ -35,23 +58,29 @@ function update<K extends keyof Settings>(key: K, value: Settings[K]) {
     </fieldset>
     <fieldset>
       <legend>Forma e tamanho</legend>
-      <label v-for="range in ranges.slice(0, 3)" :key="range.key" class="range">
+      <label v-for="range in shapeRanges" :key="range.key" class="range">
         <span>{{ range.label }} <output>{{ settings[range.key] }} px</output></span>
-        <input type="range" :min="range.min" :max="range.max" :value="settings[range.key]"
+        <input type="range" :aria-label="range.label" :min="range.min" :max="range.max" :value="settings[range.key]"
           @input="update(range.key, ($event.target as HTMLInputElement).valueAsNumber)" />
       </label>
     </fieldset>
     <fieldset>
       <legend>Superfície</legend>
-      <label class="range">
-        <span>{{ ranges[3].label }} <output>{{ settings.elevation }}%</output></span>
-        <input type="range" :min="ranges[3].min" :max="ranges[3].max" :value="settings.elevation"
-          @input="update('elevation', ($event.target as HTMLInputElement).valueAsNumber)" />
+      <label v-for="range in shadowRanges" :key="range.key" class="range">
+        <span>{{ range.label }} <output>{{ settings[range.key] }}{{ range.unit }}</output></span>
+        <input type="range" :aria-label="range.label" :min="range.min" :max="range.max" :value="settings[range.key]"
+          @input="update(range.key, ($event.target as HTMLInputElement).valueAsNumber)" />
       </label>
       <label class="border-control">Contorno sutil
         <input type="checkbox" :checked="settings.border"
           @change="update('border', ($event.target as HTMLInputElement).checked)" />
       </label>
     </fieldset>
+    <div class="share-settings">
+      <button type="button" @click="copySettings">Copiar ajuste</button>
+      <p role="status">{{ feedback }}</p>
+      <textarea v-if="showSummary" ref="summaryField" readonly rows="5"
+        aria-label="Ajuste em texto" :value="summary" />
+    </div>
   </aside>
 </template>

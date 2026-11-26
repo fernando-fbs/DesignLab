@@ -28,7 +28,7 @@ const settings = ref({ ...initialSettings })
         </nav>
         <LabCanvas :sample="sample" :settings="settings" @select="sample = $event" />
       </div>
-      <LabControls v-model="settings" @reset="settings = { ...initialSettings }" />
+      <LabControls v-model="settings" :sample="sample" @reset="settings = { ...initialSettings }" />
     </div>
   </main>
 </template>

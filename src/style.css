@@ -148,7 +148,6 @@ dialog::backdrop { background: rgb(22 19 41 / .32); }
 .reset { padding: 5px 2px 5px 6px; color: var(--purple); }
 fieldset { min-inline-size: 0; margin: 0; padding: 12px 0 16px; border: 0; border-top: 1px solid var(--line); }
 fieldset + fieldset { margin-top: 6px; }
-fieldset:last-child { padding-bottom: 0; }
 legend { padding: 0 8px 0 0; font-size: 13px; font-weight: 750; }
 .theme-options { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 3px; background: #f5f4f8; border-radius: 10px; }
 .theme-options button { padding-block: 7px; }
@@ -174,4 +173,26 @@ legend { padding: 0 8px 0 0; font-size: 13px; font-weight: 750; }
   .workspace { width: calc(100% - 32px); padding: 32px 0; }
   .lab { grid-template-columns: 1fr; }
   .canvas { min-height: 350px; }
+}
+
+.share-settings { display: grid; gap: 8px; padding-top: 14px; border-top: 1px solid var(--line); }
+.share-settings button {
+  padding: 9px 13px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #f5f3ff;
+  color: #4c3ba6;
+  font-size: 13px;
+  font-weight: 650;
+}
+.share-settings button:hover { background: #eeebfc; }
+.share-settings p:empty { display: none; }
+.share-settings textarea {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font: inherit;
+  font-size: 12px;
+  resize: vertical;
 }

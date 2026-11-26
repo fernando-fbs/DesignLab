@@ -10,6 +10,7 @@ export interface Settings {
   height: number
   padding: number
   elevation: number
+  shadowBlur: number
   border: boolean
 }
 
@@ -22,11 +23,15 @@ export const samples: { id: Sample; name: string }[] = [
 ]
 
 export const colors = ['#5549b8', '#2d67b5', '#187b68', '#b13d66', '#944e2f']
-export const ranges = [
+export const shapeRanges = [
   { key: 'radius', label: 'Raio dos cantos', min: 0, max: 32 },
   { key: 'height', label: 'Altura do botão', min: 32, max: 64 },
   { key: 'padding', label: 'Padding horizontal', min: 8, max: 40 },
-  { key: 'elevation', label: 'Intensidade da sombra', min: 0, max: 24 },
+] as const
+
+export const shadowRanges = [
+  { key: 'elevation', label: 'Intensidade da sombra', min: 0, max: 24, unit: '%' },
+  { key: 'shadowBlur', label: 'Alcance da sombra', min: 0, max: 32, unit: ' px' },
 ] as const
 
 export function previewStyle(settings: Settings) {
@@ -42,8 +47,23 @@ export function previewStyle(settings: Settings) {
     '--button-height': `${settings.height}px`,
     '--button-padding': `${settings.padding}px`,
     '--surface-shadow': settings.elevation
-      ? `0 8px 30px rgb(18 15 38 / ${settings.elevation / 100})`
+      ? `0 3px ${settings.shadowBlur}px rgb(18 15 38 / ${settings.elevation / 100})`
       : 'none',
     '--surface-border': settings.border ? 'var(--preview-line)' : 'transparent',
   }
+}
+
+export function describeSettings(sample: Sample, settings: Settings) {
+  const name = samples.find(item => item.id === sample)?.name
+  return [
+    'DesignLab — ' + name,
+    'Tema: ' + (settings.theme === 'dark' ? 'Escuro' : 'Claro'),
+    'Cor de destaque: ' + settings.accent,
+    `Raio dos cantos: ${settings.radius} px`,
+    `Altura do botão: ${settings.height} px`,
+    `Padding horizontal: ${settings.padding} px`,
+    `Intensidade da sombra: ${settings.elevation}%`,
+    `Alcance da sombra: ${settings.shadowBlur} px`,
+    'Contorno sutil: ' + (settings.border ? 'Sim' : 'Não'),
+  ].join('\n')
 }
