@@ -2,7 +2,7 @@ import textField from '../design/presets/text-field.json'
 import dialog from '../design/presets/dialog.json'
 import defaults from '../design/tokens.json'
 
-export type Sample = 'blank' | 'button' | 'card' | 'dialog' | 'text-field'
+export type Sample = 'blank' | 'button' | 'card' | 'dialog' | 'text-field' | 'checkbox'
 export type Theme = 'light' | 'dark'
 
 export interface Settings {
@@ -28,6 +28,7 @@ export const samples: { id: Sample; name: string }[] = [
   { id: 'card', name: 'Card' },
   { id: 'dialog', name: 'Dialog' },
   { id: 'text-field', name: 'Text field' },
+  { id: 'checkbox', name: 'Checkbox' },
 ]
 
 export const colors = ['#5549b8', '#2d67b5', '#187b68', '#b13d66', '#944e2f']

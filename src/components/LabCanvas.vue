@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue'
+import CheckboxSample from './CheckboxSample.vue'
 import TextFieldSample from './TextFieldSample.vue'
 import { previewStyle, type Sample, type Settings } from '../lab/model'
 
@@ -33,7 +34,8 @@ watch(() => props.sample, () => { message.value = '' })
       <div v-if="message" class="card-status" role="status">{{ message }}</div>
     </article>
     <TextFieldSample v-else-if="sample === 'text-field'" />
-    <template v-else>
+    <CheckboxSample v-else-if="sample === 'checkbox'" />
+    <template v-else-if="sample === 'dialog'">
       <button class="demo-button" type="button" @click="dialog?.showModal()">Abrir diálogo</button>
       <dialog ref="dialog" class="demo-surface" aria-labelledby="preview-dialog-title">
         <h2 id="preview-dialog-title">Prévia de diálogo</h2>
