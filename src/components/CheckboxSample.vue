@@ -59,7 +59,7 @@ function selectAll(event: Event) {
   margin: 0;
   border: 0;
   border-radius: min(7px, calc(var(--radius) / 2));
-  background: color-mix(in srgb, var(--preview-surface) 44%, var(--preview-text));
+  background: var(--preview-surface);
   box-shadow: var(--surface-shadow);
   cursor: inherit;
 }
