@@ -1,0 +1,10 @@
+{
+  "theme": "dark",
+  "accent": "#5549b8",
+  "radius": 18,
+  "height": 36,
+  "padding": 16,
+  "elevation": 11,
+  "shadowBlur": 8,
+  "border": false
+}

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue'
+import TextFieldSample from './TextFieldSample.vue'
 import { previewStyle, type Sample, type Settings } from '../lab/model'
 
 const props = defineProps<{ sample: Sample; settings: Settings }>()
@@ -31,6 +32,7 @@ watch(() => props.sample, () => { message.value = '' })
       <button class="demo-button" type="button" @click="message = 'Ação do cartão acionada'">Testar ação</button>
       <div v-if="message" class="card-status" role="status">{{ message }}</div>
     </article>
+    <TextFieldSample v-else-if="sample === 'text-field'" />
     <template v-else>
       <button class="demo-button" type="button" @click="dialog?.showModal()">Abrir diálogo</button>
       <dialog ref="dialog" class="demo-surface" aria-labelledby="preview-dialog-title">
