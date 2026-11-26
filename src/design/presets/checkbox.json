@@ -1,0 +1,10 @@
+{
+  "theme": "light",
+  "accent": "#5549b8",
+  "radius": 11,
+  "height": 40,
+  "padding": 16,
+  "elevation": 8,
+  "shadowBlur": 10,
+  "border": false
+}

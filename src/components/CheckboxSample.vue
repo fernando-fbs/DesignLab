@@ -57,13 +57,13 @@ function selectAll(event: Event) {
   width: 20px;
   height: 20px;
   margin: 0;
-  border: 1px solid var(--preview-muted);
+  border: 0;
   border-radius: min(7px, calc(var(--radius) / 2));
-  background: var(--preview-surface);
+  background: color-mix(in srgb, var(--preview-surface) 44%, var(--preview-text));
+  box-shadow: var(--surface-shadow);
   cursor: inherit;
 }
 .choice input:is(:checked, :indeterminate) {
-  border-color: var(--preview-muted);
   background: var(--accent);
   color: var(--on-accent);
 }
@@ -81,10 +81,11 @@ function selectAll(event: Event) {
   border-top: 2px solid currentColor;
 }
 .choice input:focus-visible { outline-color: var(--preview-text); outline-offset: 3px; }
-.choice input:disabled { border-color: var(--preview-line); background: var(--preview-line); }
+.choice input:disabled { background: var(--preview-line); box-shadow: none; }
 
 @media (forced-colors: active) {
   .choice input { appearance: auto; }
+  .choice input:focus-visible { outline-color: Highlight; }
   .choice input::before { display: none; }
 }
 </style>
