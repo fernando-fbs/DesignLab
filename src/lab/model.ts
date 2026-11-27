@@ -21,7 +21,7 @@ export const initialSettings: Settings = { ...defaults, theme: 'light' }
 export const presets: Partial<Record<Sample, Settings>> = {
   dialog: { ...dialog, theme: 'dark' },
   'text-field': { ...textField, theme: 'light' },
-  checkbox: { ...checkbox, theme: 'light' },
+  checkbox: { ...checkbox, theme: 'dark' },
 }
 
 export const samples: { id: Sample; name: string }[] = [
