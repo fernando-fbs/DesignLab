@@ -45,12 +45,13 @@ export const shadowRanges = [
   { key: 'shadowBlur', label: 'Alcance da sombra', min: 0, max: 32, unit: ' px' },
 ] as const
 
-export function previewStyle(settings: Settings) {
+export function previewStyle(settings: Settings, sample: Sample) {
   const channels = settings.accent.slice(1).match(/../g)!.map(value => {
     const channel = parseInt(value, 16) / 255
     return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4
   })
   const luminance = channels[0]! * 0.2126 + channels[1]! * 0.7152 + channels[2]! * 0.0722
+  const shadowColor = sample === 'checkbox' && settings.theme === 'dark' ? '255 255 255' : '18 15 38'
   return {
     '--accent': settings.accent,
     '--on-accent': luminance > 0.179 ? '#000' : '#fff',
@@ -58,7 +59,7 @@ export function previewStyle(settings: Settings) {
     '--button-height': `${settings.height}px`,
     '--button-padding': `${settings.padding}px`,
     '--surface-shadow': settings.elevation
-      ? `0 3px ${settings.shadowBlur}px rgb(18 15 38 / ${settings.elevation / 100})`
+      ? `0 3px ${settings.shadowBlur}px rgb(${shadowColor} / ${settings.elevation / 100})`
       : 'none',
     '--surface-border': settings.border ? 'var(--preview-line)' : 'transparent',
   }

@@ -12,7 +12,7 @@ watch(() => props.sample, () => { message.value = '' })
 </script>
 
 <template>
-  <section class="canvas" :data-theme="settings.theme" :style="previewStyle(settings)" aria-label="Área de prévia">
+  <section class="canvas" :data-theme="settings.theme" :style="previewStyle(settings, sample)" aria-label="Área de prévia">
     <div v-if="sample === 'blank'" class="empty">
       <div class="empty-icon" aria-hidden="true">+</div>
       <h2>Tela em branco</h2>
