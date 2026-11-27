@@ -16,7 +16,7 @@ function selectAll(event: Event) {
 </script>
 
 <template>
-  <fieldset class="checkbox-sample">
+  <fieldset class="selection-sample">
     <legend>Notificações</legend>
     <label class="choice choice-all">
       <input type="checkbox" :checked="allSelected" :indeterminate.prop="partiallySelected" @change="selectAll" />
@@ -35,38 +35,11 @@ function selectAll(event: Event) {
   </fieldset>
 </template>
 
+<style scoped src="./selection-sample.css"></style>
 <style scoped>
-.checkbox-sample { width: min(100%, 330px); padding: 0; border: 0; }
-.checkbox-sample legend { margin-bottom: 8px; font-size: 16px; }
 .choices { padding-inline-start: 16px; }
-.choice {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 44px;
-  font-size: 14px;
-  cursor: pointer;
-}
 .choice-all { font-weight: 650; }
-.choice:has(:disabled) { color: var(--preview-muted); cursor: default; }
-.choice input {
-  appearance: none;
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 20px;
-  height: 20px;
-  margin: 0;
-  border: 0;
-  border-radius: min(7px, calc(var(--radius) / 2));
-  background: var(--preview-surface);
-  box-shadow: var(--surface-shadow);
-  cursor: inherit;
-}
-.choice input:is(:checked, :indeterminate) {
-  background: var(--accent);
-  color: var(--on-accent);
-}
+.choice input { border-radius: min(7px, calc(var(--radius) / 2)); }
 .choice input:checked::before {
   content: '';
   width: 8px;
@@ -79,13 +52,5 @@ function selectAll(event: Event) {
   content: '';
   width: 10px;
   border-top: 2px solid currentColor;
-}
-.choice input:focus-visible { outline-color: var(--preview-text); outline-offset: 3px; }
-.choice input:disabled { background: var(--preview-line); box-shadow: none; }
-
-@media (forced-colors: active) {
-  .choice input { appearance: auto; }
-  .choice input:focus-visible { outline-color: Highlight; }
-  .choice input::before { display: none; }
 }
 </style>

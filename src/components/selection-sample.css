@@ -1,0 +1,36 @@
+.selection-sample { width: min(100%, 330px); padding: 0; border: 0; }
+.selection-sample legend { margin-bottom: 8px; font-size: 16px; }
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.choice:has(:disabled) { color: var(--preview-muted); cursor: default; }
+.choice input {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  border: 0;
+  background: var(--preview-surface);
+  box-shadow: var(--surface-shadow);
+  cursor: inherit;
+}
+.choice input:is(:checked, :indeterminate) {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.choice input:focus-visible { outline-color: var(--preview-text); outline-offset: 3px; }
+.choice input:disabled { background: var(--preview-line); box-shadow: none; }
+
+@media (forced-colors: active) {
+  .choice input { appearance: auto; }
+  .choice input:focus-visible { outline-color: Highlight; }
+  .choice input::before { display: none; }
+}
