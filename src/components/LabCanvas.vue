@@ -3,6 +3,7 @@ import { ref, watch } from 'vue'
 import CheckboxSample from './CheckboxSample.vue'
 import RadioSample from './RadioSample.vue'
 import SwitchSample from './SwitchSample.vue'
+import SliderSample from './SliderSample.vue'
 import TextFieldSample from './TextFieldSample.vue'
 import { previewStyle, type Sample, type Settings } from '../lab/model'
 
@@ -39,6 +40,7 @@ watch(() => props.sample, () => { message.value = '' })
     <CheckboxSample v-else-if="sample === 'checkbox'" />
     <RadioSample v-else-if="sample === 'radio'" />
     <SwitchSample v-else-if="sample === 'switch'" />
+    <SliderSample v-else-if="sample === 'slider'" />
     <template v-else-if="sample === 'dialog'">
       <button class="demo-button" type="button" @click="dialog?.showModal()">Abrir diálogo</button>
       <dialog ref="dialog" class="demo-surface" aria-labelledby="preview-dialog-title">

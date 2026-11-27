@@ -1,9 +1,10 @@
+import radioSwitch from '../design/presets/radio-switch.json'
 import checkbox from '../design/presets/checkbox.json'
 import textField from '../design/presets/text-field.json'
 import dialog from '../design/presets/dialog.json'
 import defaults from '../design/tokens.json'
 
-export type Sample = 'blank' | 'button' | 'card' | 'dialog' | 'text-field' | 'checkbox' | 'radio' | 'switch'
+export type Sample = 'blank' | 'button' | 'card' | 'dialog' | 'text-field' | 'checkbox' | 'radio' | 'switch' | 'slider'
 export type Theme = 'light' | 'dark'
 
 export interface Settings {
@@ -18,10 +19,14 @@ export interface Settings {
 }
 
 export const initialSettings: Settings = { ...defaults, theme: 'light' }
+const radioSwitchPreset: Settings = { ...radioSwitch, theme: 'dark' }
+
 export const presets: Partial<Record<Sample, Settings>> = {
   dialog: { ...dialog, theme: 'dark' },
   'text-field': { ...textField, theme: 'light' },
   checkbox: { ...checkbox, theme: 'dark' },
+  radio: radioSwitchPreset,
+  switch: radioSwitchPreset,
 }
 
 export const samples: { id: Sample; name: string }[] = [
@@ -33,6 +38,7 @@ export const samples: { id: Sample; name: string }[] = [
   { id: 'checkbox', name: 'Checkbox' },
   { id: 'radio', name: 'Radio button' },
   { id: 'switch', name: 'Switch' },
+  { id: 'slider', name: 'Slider' },
 ]
 
 export const colors = ['#5549b8', '#2d67b5', '#187b68', '#b13d66', '#944e2f']
@@ -53,7 +59,7 @@ export function previewStyle(settings: Settings, sample: Sample) {
     return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4
   })
   const luminance = channels[0]! * 0.2126 + channels[1]! * 0.7152 + channels[2]! * 0.0722
-  const floatingControl = sample === 'checkbox' || sample === 'radio' || sample === 'switch'
+  const floatingControl = sample === 'checkbox' || sample === 'radio' || sample === 'switch' || sample === 'slider'
   const shadowColor = floatingControl && settings.theme === 'dark' ? '255 255 255' : '18 15 38'
   return {
     '--accent': settings.accent,
